@@ -1,0 +1,1 @@
+function l(t={}){let e=null;try{e=t&&t.invoice_template?JSON.parse(t.invoice_template):null}catch{e=null}return String(e&&typeof e=="object"&&e.paper||t&&t.receipt_width||"80")==="58"?"58":"80"}const n=t=>String(t)==="58"?48:72;export{n as a,l as r};
