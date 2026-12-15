@@ -1,1 +1,0 @@
-import{a}from"./v270-backup-1Lm9cQYa.js";import{e0 as t}from"./invoice-send-D6dbwNPA.js";function l(r,e){return{html:r,page:"label",slot:"label",...e&&e.send==="printer"?{usePrinterPage:!0}:e?{pageMm:t(e)}:{}}}const s=(r,e)=>a("print:html",l(r,e));export{l,s as p};
