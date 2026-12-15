@@ -1,0 +1,31 @@
+import{p as q,e as g,h as G}from"./core-ClWgKqDL.js";import"./invoice-send-ChlWcyCU.js";import"./brand-Cq0AY8WG.js";import"./barcode-9poui9tb.js";const v=[["#2F55D4","#E6ECFF"],["#1A7F4E","#E2F5EA"],["#9A6B0C","#FCF1DC"],["#5B3CC4","#ECE7FF"],["#B3261E","#FDE7E7"],["#1E7F9B","#E1F4F8"]],w=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],E=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],p=n=>new Date(`${n}T12:00:00Z`).getUTCDay(),M=n=>`${Number(n.slice(8,10))}/${Number(n.slice(5,7))}`,k=n=>`${M(n)}/${n.slice(0,4)}`;function N(n,o=!1){if(!n)return"";const[a,s]=String(n).split(":").map(Number);return`${(a+11)%12+1}:${String(s||0).padStart(2,"0")} ${a<12?o?"am":"ص":o?"pm":"م"}`}const J=n=>Math.round(n/60*10)/10;function K(n,o=!1){return(n.rows||[]).flatMap(a=>o?a.status==="removed"||a.status==="declined"?[]:[{...a,draft:a.status!==a.pub}]:a.pub&&a.pub!=="removed"&&a.pub!=="declined"?[{...a,draft:!1}]:[])}const L=`
+@page{size:A4 landscape;margin:0}
+.a4.rl{width:297mm;min-height:210mm;height:210mm;padding:9mm 11mm 0}
+.rl .hd{padding-bottom:10px}
+.rl .ttl .wk{display:block;margin-top:6px;font-size:11.5px;color:var(--ink)}
+table.ro{margin-top:10px;table-layout:fixed;border:1px solid var(--line)}
+table.ro th{background:var(--soft);color:var(--ink);text-align:center;font-size:11.5px;font-weight:800;padding:6px 3px;border:1px solid var(--line)}
+table.ro th small{display:block;font-weight:400;color:var(--mut);font-size:9px;margin-top:2px}
+table.ro th.today{background:#E6ECFF}
+table.ro td{border:1px solid var(--line);vertical-align:middle;text-align:center;padding:4px;background:#fff}
+table.ro tbody tr:nth-child(even) td{background:#fff}
+table.ro td.sh{background:#FAFBFE;text-align:start;padding:6px 8px}
+table.ro td.sh b{display:block;font-size:14px;font-weight:800}
+table.ro td.sh span{display:inline-block;margin-top:4px;font-size:9.5px;font-weight:700;background:var(--soft);border-radius:4px;padding:1px 6px;direction:rtl}
+table.ro td.sh small{display:block;margin-top:4px;color:var(--mut);font-size:8.5px}
+table.ro td.closed{background:#F6F7FA;color:#A0A4B4;font-size:10px}
+.pl{display:block;border-radius:5px;padding:5px 3px;margin:4px 0;font-size:12.5px;font-weight:800;border-inline-start:4px solid;line-height:1.3;word-break:break-word}
+.pl.d:after{content:' *'}
+.cn{display:block;font-size:8px;color:#9CA0B0;margin-top:2px}
+.cn.short{color:var(--red);font-weight:700}
+.lg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center;font-size:10.5px}
+.lg .it{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:7px;padding:4px 9px}
+.lg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.lg small{color:var(--mut)}
+.lg .sg{margin-inline-start:auto;color:var(--ink)}
+.lg .sg span{display:inline-block;width:150px;border-bottom:1px solid #999;margin-inline-start:6px}
+.rn{margin-top:8px;border:1px dashed var(--line);border-radius:7px;padding:6px 10px;font-size:10px;color:#3A3E55}
+.rft .pw{direction:ltr;font-weight:800;color:var(--ind)}`;function Q(n,o,a,s,r){const e=r.lang==="en",c=n.shifts||[],u=n.people||[],l=K(n,s.drafts),h=Object.fromEntries(u.map((t,i)=>[t.user_id,v[i%v.length]])),d=n.dates&&n.dates.length?n.dates:[],_=t=>t.user_name||(u.find(i=>i.user_id===t.user_id)||{}).name||"",S=`<tr><th style="width:120px">${e?"Shift":"الوردية"}</th>${d.map(t=>`<th${s.today&&t===s.today?' class="today"':""}>${e?E[p(t)]:w[p(t)]}<small>${M(t)}</small></th>`).join("")}</tr>`,B=Math.max(14,Math.min(52,Math.floor(128/Math.max(1,c.length)))),j=c.map(t=>{const i=Array.isArray(t.days)?t.days:[0,1,2,3,4,5,6],F=d.map(y=>{const b=l.filter(m=>m.work_date===y&&m.shift_id===t.id);if(!i.includes(p(y))&&!b.length)return`<td class="closed">${e?"Closed":"مغلق"}</td>`;const A=b.map(m=>{const[z,Z]=h[m.user_id]||v[0];return`<span class="pl${m.draft?" d":""}" style="color:${z};background:${Z};border-color:${z}">${g(_(m))}</span>`}).join(""),C=b.length<(Number(t.min_staff)||0),U=s.count?`<span class="cn${C?" short":""}">${b.length} ${e?b.length===1?"person":"people":"موظف"}${C?" ⚠":""}</span>`:"";return`<td>${A||'<span class="cn">—</span>'}${A?U:""}</td>`}).join(""),f=e?t.name_en||t.name_ar:t.name_ar||t.name_en;return`<tr style="height:${B}mm"><td class="sh"><b>${g(f)}</b><span>${N(t.start,e)} – ${N(t.end,e)}</span>${s.count&&t.min_staff?`<small>${e?"Minimum":"الحد الأدنى"}: ${Number(t.min_staff)}</small>`:""}</td>${F}</tr>`}).join(""),D=n.minutes||{},T=u.filter(t=>l.some(i=>i.user_id===t.user_id)).map(t=>{const[i]=h[t.user_id]||v[0],F=J(l.filter(f=>f.user_id===t.user_id).reduce((f,y)=>f+(D[y.shift_id]||0),0));return`<div class="it"><i style="background:${i}"></i><b>${g(t.name)}</b>${s.hours?`<small>${F} ${e?"h":"ساعة"}</small>`:""}</div>`}).join(""),P=s.drafts&&l.some(t=>t.draft)?`<div class="it"><small>* ${e?"not published yet":"لم يُنشر بعد"}</small></div>`:"",R=s.sign?`<div class="sg">${e?"Manager approval":"اعتماد المدير"}:<span></span></div>`:"",$=d[0]||n.from,x=d[d.length-1]||n.to,W=e?`${E[p($)]} ${k($)} to ${E[p(x)]} ${k(x)}`:`من ${w[p($)]} ${k($)} إلى ${w[p(x)]} ${k(x)}`,H=s.logo?o:{...o,address:"",phone:"",vat_number:"",cr_number:""},O=G(H,s.logo?a:{...a,logo:""},{title:e?"Weekly roster":"جدول المناوبات الأسبوعي",right:`<span class="wk">${g(W)}</span>`}),Y=s.note?`<div class="rn">${g(s.note)}</div>`:"",I=c.length?"":`<div class="empty">${e?"No shifts yet":"لا توجد ورديات"}</div>`;return`<div class="a4 rl">${O}${I}${c.length?`<table class="ro"><thead>${S}</thead><tbody>${j}</tbody></table>`:""}
+<div class="lg">${T}${P}${R}</div>${Y}
+<div class="spacer"></div>
+<div class="rft"><span>${e?"Printed":"طُبع"}: ${g(r.printed||"")}</span><span>${r.total>1?`${e?"Page":"صفحة"} ${r.n} ${e?"of":"من"} ${r.total}`:""}</span><span class="pw">Powered by CROWN ON MARCH</span></div></div>`}function at(n,o,{assets:a={},opts:s={},lang:r="ar",printed:e="",today:c=""}={}){const u={logo:!0,hours:!0,count:!0,sign:!0,note:"",drafts:!1,...s,today:c},l=(n||[]).filter(Boolean),h=l.map((d,_)=>Q(d,o||{},a,u,{lang:r,printed:e,n:_+1,total:l.length})).join("");return q(h,{title:r==="en"?"Weekly roster":"جدول المناوبات",assets:a,lang:r}).replace("</style>",`${L}</style>`)}export{v as TINT,K as printRows,at as rosterA4Html,N as time12};
